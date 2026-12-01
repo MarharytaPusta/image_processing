@@ -9,3 +9,5 @@ media/
 media/*
 
 .idea/
+
+certs/
