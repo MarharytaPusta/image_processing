@@ -68,6 +68,21 @@ services:
       - minio
     restart: always
 
+  web_ui:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    env_file:
+      - .env
+    environment:
+      - SERVER_NAME=Frontend-UI
+    volumes:
+      - .:/app
+      - static_volume:/app/staticfiles
+    depends_on:
+      - db
+      - minio
+    restart: always
+
   nginx:
     image: nginx:latest
     ports:
@@ -79,6 +94,7 @@ services:
     depends_on:
       - web1
       - web2
+      - web_ui
       - minio
     restart: always
 
